@@ -10,7 +10,7 @@ app-monitor存在两个依赖：
 * jackson-core
 
 ## 整体结构
-
+![architecture](https://raw.githubusercontent.com/leo27lijiang/app-monitor/master/docs/monitor-architecture.png)
 * 接收API是入口，之前有提到应用关注的是数据信息，所以接收API是收集所有源数据的入口。
 * 工具包，大部分源数据是需要经过筛选和统计之后才具备监控的要素，所以工具包是辅助应用完成这类动作的。
 * 指标定义/配置，不同的工具和监控指标需要的配置不一样，所以存在一个配置模块，但这个模块不一定是实体的(类似properties文件)。大部分的工具都有一个时间间隔，默认是60秒，可以通过设置JVM参数的方式 -Dcom.lefu.monitor.rate.监控指标名称=30 的方式修改具体指标的时间间隔。
@@ -32,6 +32,7 @@ app-monitor存在两个依赖：
     <artifactId>app-monitor</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 </dependency>`
+
 1. 紧接着是一个模拟程序
  `package com.lefu.posmock;
 import java.io.IOException;
@@ -102,6 +103,7 @@ public class Posmock {
         mock.shutdown();
     }
 }`
+
 1. 模拟的工作线程
  `package com.lefu.posmock;
 import java.util.Random;
@@ -152,6 +154,7 @@ public class TaskMock implements Runnable {
         }
     }
 }`
+
 1. 如果使用的是网络通道(NetWay)，那么只需要使用命令：
  `$ telnet localhost 15678
  
@@ -162,5 +165,7 @@ public class TaskMock implements Runnable {
 $ python jsonformat.py localhost 15678 UseTime:sum Flow:TPS Percent:total
 [299394.0, 294, 30]`
  监控的数据就会展示出来，网络通道默认使用的 15678 的端口，可以通过增加JVM参数 -Dcom.lefu.monitor.netway.port=15678 改变端口。
+
 1. 如果使用的是日志通道(LogWay)，那么只需要查看指定的日志内容即可。
+
 1. app-monitor默认使用的数据结构是JSON，如果需要自定义，为指定的工具类提供StatisticFormat的实例即可

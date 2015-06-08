@@ -26,15 +26,18 @@ app-monitor存在两个依赖：
 
 ## 示例
 下面给出一个简单的示例来说明app-monitor是如何工作的：
+
 1. 首先是Maven依赖
- `<dependency>
+```xml
+<dependency>
     <groupId>com.lefu</groupId>
     <artifactId>app-monitor</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-</dependency>`
-
-1. 紧接着是一个模拟程序
- `package com.lefu.posmock;
+</dependency>
+```
+2. 紧接着是一个模拟程序
+```java
+package com.lefu.posmock;
 import java.io.IOException;
 import com.lefu.monitor.Way;
 import com.lefu.monitor.core.DefaultReceiver;
@@ -102,10 +105,12 @@ public class Posmock {
         }
         mock.shutdown();
     }
-}`
+}
+```
 
-1. 模拟的工作线程
- `package com.lefu.posmock;
+2. 模拟的工作线程
+```java
+package com.lefu.posmock;
 import java.util.Random;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -153,19 +158,23 @@ public class TaskMock implements Runnable {
             api.putMetrics("UseTime", stopwatch.get());
         }
     }
-}`
+}
+```
 
-1. 如果使用的是网络通道(NetWay)，那么只需要使用命令：
- `$ telnet localhost 15678
+4. 如果使用的是网络通道(NetWay)，那么只需要使用命令：
+```
+$ telnet localhost 15678
  
 输出类似：
 [{"name":"UseTime","timestamp":"2015-01-22 09:28:21","datapoint":{"min":0,"max":1000,"count":653,"sum":316869.0,"avg":485.25114854517614}},{"name":"Percent","timestamp":"2015-01-22 09:28:26","datapoint":{"3":8,"total":32,"2":8,"1":3,"0":5,"4":8}},{"name":"Flow","timestamp":"2015-01-22 09:28:21","datapoint":{"TPS":310}}]
  
 解析脚步示例(这部分是属于nagios调度使用的，了解即可)：
 $ python jsonformat.py localhost 15678 UseTime:sum Flow:TPS Percent:total
-[299394.0, 294, 30]`
+[299394.0, 294, 30]
+```
+
  监控的数据就会展示出来，网络通道默认使用的 15678 的端口，可以通过增加JVM参数 -Dcom.lefu.monitor.netway.port=15678 改变端口。
 
-1. 如果使用的是日志通道(LogWay)，那么只需要查看指定的日志内容即可。
+5. 如果使用的是日志通道(LogWay)，那么只需要查看指定的日志内容即可。
 
-1. app-monitor默认使用的数据结构是JSON，如果需要自定义，为指定的工具类提供StatisticFormat的实例即可
+6. app-monitor默认使用的数据结构是JSON，如果需要自定义，为指定的工具类提供StatisticFormat的实例即可
